@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ────────────────────────────────────────────────────────────────────────────
-# ai-tooling-free uninstall (macOS / Linux / WSL2)
+# agent-skills uninstall (macOS / Linux / WSL2)
 #
 # Removes installed skills and Claude Code subagents, and restores pre-existing
 # backups (.bak) if they exist.

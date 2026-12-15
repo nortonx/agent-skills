@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ────────────────────────────────────────────────────────────────────────────
-# ai-tooling-free setup (macOS / Linux / WSL2)
+# agent-skills setup (macOS / Linux / WSL2)
 #
 # Installs skills globally utilizing the Agent Skills CLI (npx skills)
 # and symlinks Claude Code subagents into ~/.claude/agents/.

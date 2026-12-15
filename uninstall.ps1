@@ -1,5 +1,5 @@
 # ────────────────────────────────────────────────────────────────────────────
-# ai-tooling-free uninstall (Windows PowerShell 5.1+ or pwsh 7+)
+# agent-skills uninstall (Windows PowerShell 5.1+ or pwsh 7+)
 #
 # Removes installed skills and Claude Code subagents, and restores pre-existing
 # backups (.bak) if they exist.

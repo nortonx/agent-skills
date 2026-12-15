@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ────────────────────────────────────────────────────────────────────────────
-# Master test runner for ai-tooling-free
+# Master test runner for agent-skills
 # Executes all test suites and validates 100% gate pass.
 # ────────────────────────────────────────────────────────────────────────────
 set -euo pipefail

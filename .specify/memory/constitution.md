@@ -1,4 +1,4 @@
-# ai-tooling-free Constitution
+# agent-skills Constitution
 
 ## Core Principles
 
@@ -26,7 +26,7 @@ Documento manda, codigo obedece: nenhuma implementacao deve ser iniciada sem que
 
 ## Governance
 
-A presente constituicao rege todas as especificacoes, planos e implementacoes do repositorio `ai-tooling-free`.
+A presente constituicao rege todas as especificacoes, planos e implementacoes do repositorio `agent-skills`.
 Qualquer alteracao nestes principios requer revisao formal de governanca.
 
 **Version**: 1.0.0 | **Ratified**: 2026-09-13 | **Last Amended**: 2026-09-13

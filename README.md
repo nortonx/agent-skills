@@ -1,8 +1,50 @@
-# ai-tooling-free
+# agent-skills
 
-Curated, cross-platform AI coding **skills** and **agents** for Claude Code, GitHub Copilot CLI, Gemini CLI / Antigravity, and any Agent Skills standard adopter.
+Re-prompting code reviews, commit formats, security audits, and test rules in every session wastes time and drifts across projects. `agent-skills` packages those workflows as reusable **skills** (slash-command `SKILL.md` prompts following the open Agent Skills format) and **subagents** (specialized persona prompts for Claude Code). They run on Claude Code, GitHub Copilot CLI, Gemini CLI, Antigravity, and other Agent Skills adopters.
 
-18 skills, 10 agents, a dependency-light setup script. No npm install, no postinstall magic, no settings rewriting.
+18 skills, 10 agents, a dependency-light setup script. No npm install, no postinstall hooks, no settings rewriting.
+
+## Install
+
+Install all 18 skills globally without cloning using `skills` (the Agent Skills package CLI):
+
+```bash
+npx skills add nortonx/agent-skills -g
+```
+
+To install both skills and Claude Code subagents, clone the repository and run `./setup.sh` on macOS/Linux/WSL2 or `setup.cmd` on Windows.
+
+## Standout Skills
+
+Start with these three before browsing the full catalog:
+
+| Skill | Command | What it does |
+|---|---|---|
+| `fanout-review` | `/fanout-review` | Runs 6 parallel review perspectives (security, breaking changes, performance, tests, DRY/SOLID, readability) and emits a PR-ready `BLOCK`, `NEEDS DISCUSSION`, or `CLEAR` merge gate. |
+| `deslop` | `/deslop` | Diffs the branch against `main` and strips AI-generated code slop (redundant comments, unnecessary `try/catch` guards, `any` casts, inline Python imports) without changing behavior. |
+| `fix-security-audit` | `/fix-security-audit` | Detects `npm`, `pnpm`, `yarn`, `bun`, or `deno`, backs up lockfiles to `.bak`, applies least-invasive fixes first, re-audits after each change, and rolls back if lint, format, or tests fail. |
+
+## Example
+
+Run `/fanout-review` on a feature branch before opening a PR. Six parallel review perspectives check security, breaking changes, performance, tests, DRY/SOLID, and readability, then emit a PR-ready verdict:
+
+```markdown
+## 🚫 Merge gate: BLOCK
+> Missing test coverage for authentication changes and one critical security finding.
+
+## Risk profile
+- **Dispatched**: 6 of 6 returned (security ✓, performance ✓, breaking-change ✓, test ✓, readability ✓, dry-solid ✓)
+- **Diff size**: `4 files`, `+142 / −18 LOC`
+- **Deterministic blockers**:
+  - 🚫 Non-test files changed with no test file in diff
+
+## Findings
+### 🔴 Critical
+#### Security
+- 🔴 _Critical_: **`src/auth/token.ts:42-58`**: JWT signature is decoded without verifying `iss` and `aud`
+  - **Why it matters**: Tokens issued for other tenants or apps pass authentication.
+  - **Suggested fix**: Pass expected `issuer` and `audience` options to `jwtVerify()`.
+```
 
 ## Requirements
 
@@ -49,16 +91,6 @@ This table is checked against `skills/` in CI.
 | `system-architect` | `@system-architect` | System design expert for scalable architecture and modular boundaries. |
 | `test-automator` | `@test-automator` | Testing specialist ensuring thorough critical path test coverage. |
 | `ui-ux-designer` | `@ui-ux-designer` | UI/UX critic and advisor providing research-backed interface feedback. |
-
-## Install
-
-You can install all skills globally without cloning the repository by using the Agent Skills CLI:
-
-```bash
-npx skills add nortonx/ai-tooling-free -g
-```
-
-*(Alternatively, to install both skills and Claude Code subagents, clone this repository and run `./setup.sh` on macOS/Linux or `setup.cmd` on Windows).*
 
 ## Uninstall
 
