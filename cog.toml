@@ -34,7 +34,7 @@ path = "CHANGELOG.md"
 template = "remote"
 remote = "github.com"
 owner = "nortonx"
-repository = "ai-tooling-free"
+repository = "agent-skills"
 
 # Mirrors Track A's bump and hidden-type rules so both tracks behave identically.
 # Keep in lockstep with dotfiles docs/release-standard/templates/.

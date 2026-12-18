@@ -1,5 +1,5 @@
 # ────────────────────────────────────────────────────────────────────────────
-# ai-tooling-free setup (Windows PowerShell 5.1+ or pwsh 7+)
+# agent-skills setup (Windows PowerShell 5.1+ or pwsh 7+)
 #
 # Installs skills globally utilizing the Agent Skills CLI (npx skills)
 # and copies Claude Code subagents into ~\.claude\agents\.
