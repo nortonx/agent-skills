@@ -1,6 +1,6 @@
 # agent-skills
 
-Re-prompting code reviews, commit formats, security audits, and test rules in every session wastes time and drifts across projects. `agent-skills` packages those workflows as reusable **skills** (slash-command `SKILL.md` prompts following the open Agent Skills format) and **subagents** (specialized persona prompts for Claude Code). They run on Claude Code, GitHub Copilot CLI, Gemini CLI, Antigravity, and other Agent Skills adopters.
+Re-prompting code reviews, commit formats, security audits, and test rules in every session wastes time and drifts across projects. `agent-skills` packages those workflows as reusable **skills** (slash-command `SKILL.md` prompts following the open Agent Skills format) and **subagents** (specialized persona prompts for Claude Code). They run on Claude Code, GitHub Copilot CLI, Cursor, Gemini CLI, Antigravity, and other Agent Skills adopters.
 
 18 skills, 10 agents, a dependency-light setup script. No npm install, no postinstall hooks, no settings rewriting.
 
@@ -48,7 +48,7 @@ Run `/fanout-review` on a feature branch before opening a PR. Six parallel revie
 
 ## Requirements
 
-- One or more supported tools: Claude Code, GitHub Copilot CLI, Gemini CLI / Antigravity, or other Agent Skills adopters.
+- One or more supported tools: Claude Code, GitHub Copilot CLI, Cursor, Gemini CLI / Antigravity, or other Agent Skills adopters.
 - `git` (recommended)
 - Keep the cloned repo where it is: skills are **symlinked**, not copied.
 
